@@ -66,6 +66,7 @@ $string['invalidtoken'] = 'This embedded question is incorrectly configured.';
 $string['markdp_desc'] = 'The default number of digits that should be shown after the decimal point when displaying grades in embedded questions.';
 $string['markedoutof'] = 'Marked out of';
 $string['marks_desc'] = 'Whether numerical mark information should be shown by default in embedded questions.';
+$string['multiplebankswarning'] = 'If you use embedded Moodle questions and have more than one question bank, each question bank will need an ID in their settings. Ensure that the embedded questions point to the specific question bank, category, and question IDs.';
 $string['nameandcount'] = '{$a->name} ({$a->count})';
 $string['nameandidnumber'] = '{$a->name} [{$a->idnumber}]';
 $string['nameidnumberandcount'] = '{$a->name} [{$a->idnumber}] ({$a->count})';

@@ -134,3 +134,14 @@ Feature: Add an activity and embed a question inside that activity
     And I press "Embed question"
     And I switch to "filter_embedquestion-iframe" iframe
     And I should see "Save"
+
+  Scenario: Teacher sees the multiple question bank warning only when the filter is on
+    Given I am on the "Course 1" "Course" page logged in as "teacher"
+    When I navigate to "Question banks" in current page administration
+    Then I should see "If you use embedded Moodle questions and have more than one question bank, each question bank will need an ID in their settings."
+    And I should see "Ensure that the embedded questions point to the specific question bank, category, and question IDs."
+    And the "embedquestion" filter is "off"
+    And I reload the page
+    And I should not see "If you use embedded Moodle questions and have more than one question bank, each question bank will need an ID in their settings."
+    And I should not see "Ensure that the embedded questions point to the specific question bank, category, and question IDs."
+    And I should see "Qbank 1"
