@@ -113,12 +113,12 @@ export class ModalEmbedQuestionQuestionBank extends Modal {
      * @return {Promise} Modal.
      */
     async handleSwitchBankContentReload(Selector) {
-        this.setTitle(getString('selectquestionbank', 'mod_quiz'));
+        this.setTitle(getString('selectquestionbank', 'filter_embedquestion'));
 
         // Create a 'Go back' button and set it in the footer.
         const el = document.createElement('button');
         el.classList.add('btn', 'btn-primary');
-        el.textContent = await getString('gobacktoquiz', 'mod_quiz');
+        el.textContent = await getString('goback', 'filter_embedquestion');
         el.setAttribute('data-action', 'go-back');
         el.setAttribute('value', this.bankCmId);
         this.setFooter(el);
