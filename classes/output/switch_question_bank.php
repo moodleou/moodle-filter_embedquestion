@@ -24,6 +24,7 @@
 
 namespace filter_embedquestion\output;
 
+use core_question\local\bank\formatted_bank;
 use core_question\local\bank\question_bank_helper;
 use renderer_base;
 
@@ -54,11 +55,16 @@ class switch_question_bank implements \renderable, \templatable {
     public function export_for_template(renderer_base $output) {
         $capabilities = ['moodle/question:useall', 'moodle/question:usemine'];
         $contextcourse = \context_course::instance($this->courseid);
-        $coursesharedbanks = question_bank_helper::get_activity_instances_with_shareable_questions(
-            incourseids: [$this->courseid],
-            havingcap: $capabilities,
+        $coursesharedbanks = formatted_bank::format_banks(
+            question_bank_helper::get_activity_instances_with_shareable_questions(
+                incourseids: [$this->courseid],
+                havingcap: $capabilities,
+                filtercontext: $contextcourse,
+            ),
         );
-        $recentlyviewedbanks = question_bank_helper::get_recently_used_open_banks($this->userid, havingcap: $capabilities);
+        $recentlyviewedbanks = formatted_bank::format_banks(
+            question_bank_helper::get_recently_used_open_banks($this->userid, havingcap: $capabilities),
+        );
 
         return [
             'hascoursesharedbanks' => !empty($coursesharedbanks),
