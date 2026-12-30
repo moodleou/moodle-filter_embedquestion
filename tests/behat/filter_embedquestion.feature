@@ -135,6 +135,22 @@ Feature: Add an activity and embed a question inside that activity
     And I switch to "filter_embedquestion-iframe" iframe
     And I should see "Save"
 
+  @javascript
+  Scenario: The course linear navigation is not shown inside the iframe of a question embedded in an activity
+    Given the following "questions" exist:
+      | questioncategory | qtype     | name           | idnumber |
+      | Test questions   | truefalse | First question | test1    |
+    And the following "activities" exist:
+      | activity | name   | intro              | course | idnumber |
+      | page     | Page 1 | Page 1 description | C1     | page1    |
+    And the "page1" page activity contains the embedded question "embed/test1"
+    When I am on the "Page 1" "page activity" page logged in as student
+    Then the course linear navigation should be visible
+    And I switch to "filter_embedquestion-iframe" iframe
+    And I should see "The answer is true."
+    # Check the markup, not visibility: the footer is pushed off-screen inside the iframe, so a visibility check passes even when it is there.
+    And ".course-linear-navigation" "css_element" should not exist
+
   Scenario: Teacher sees the multiple question bank warning only when the filter is on
     Given I am on the "Course 1" "Course" page logged in as "teacher"
     When I navigate to "Question banks" in current page administration

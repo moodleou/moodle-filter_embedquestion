@@ -175,6 +175,7 @@ $title = get_string('iframetitle', 'filter_embedquestion');
 question_engine::initialise_js();
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
+$PAGE->set_show_navigation_footer(false);
 // Without this class, Safari sometimes fails to get the iframe height right.
 $PAGE->add_body_class('clearfix');
 /** @var renderer $renderer */
