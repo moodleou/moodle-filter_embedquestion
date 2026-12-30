@@ -173,6 +173,34 @@ class behat_filter_embedquestion extends behat_base {
     }
 
     /**
+     * Put the embed code for a question in the content of a Page activity.
+     *
+     * The embed code includes the secret token, so it can't be written into a
+     * feature file directly.
+     *
+     * @Given the :pageidnumber page activity contains the embedded question :embedid
+     *
+     * @param string $pageidnumber the idnumber of the Page activity.
+     * @param string $embedid embed id of the question, like 'catidnumber/questionidnumber'.
+     */
+    public function page_activity_contains_embedded_question(
+        string $pageidnumber,
+        string $embedid
+    ): void {
+        global $DB;
+
+        /** @var filter_embedquestion_generator $generator */
+        $generator = behat_util::get_data_generator()->get_plugin_generator('filter_embedquestion');
+        $question = $generator->get_question_from_embed_id($embedid);
+        $embedcode = $generator->get_embed_code($question);
+
+        $cm = $DB->get_record('course_modules', ['idnumber' => $pageidnumber], '*', MUST_EXIST);
+        $DB->set_field('page', 'content', '<p>' . $embedcode . '</p>', ['id' => $cm->instance]);
+        $DB->set_field('page', 'contentformat', FORMAT_HTML, ['id' => $cm->instance]);
+        rebuild_course_cache($cm->course, true);
+    }
+
+    /**
      * Start an embedded question.
      *
      * @Given :username has started embedded question :questioninfo in :contextlevel context :contextref
